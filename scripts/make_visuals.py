@@ -105,7 +105,7 @@ for i,ch in enumerate(c):
   concat.extend([f"file '{p}'",f'duration {duration:.6f}'])
  concat.append(f"file '{paths[-1]}'")
  f=WORK/f'video-list-{i:02}.txt';f.write_text('\n'.join(concat))
- subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(f),'-i',str(WORK/f'chapter-{i:02}.wav'),'-vf','fps=8,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','29','-tune','stillimage','-c:a','aac','-b:a','64k','-movflags','+faststart','-shortest',str(ASSET/f'video-{i:02}.mp4')],check=True)
+ subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(f),'-i',str(WORK/f'chapter-{i:02}.wav'),'-vf','fps=8,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','29','-tune','stillimage','-c:a','aac','-b:a','64k','-movflags','+faststart','-shortest','-t',str(m[i]['duration']),str(ASSET/f'video-{i:02}.mp4')],check=True)
  print(f'Video {i+1}/10 fertig',flush=True)
 (ROOT/'dist/course.js').write_text('window.COURSE='+json.dumps(c,ensure_ascii=False)+';\nwindow.AUDIO_META='+json.dumps(m,ensure_ascii=False)+';')
 print('Schaubilder, Videos und Website-Daten fertig',flush=True)
