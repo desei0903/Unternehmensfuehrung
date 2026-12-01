@@ -1,6 +1,6 @@
 # Unternehmensführung · Lern-Sprint
 
-Interaktive Klausurvorbereitung aus einer bereitgestellten zwölfseitigen Zusammenfassung: zehn Kapitel mit Schaubildern, gesprochenen Erklärvideos, Eselsbrücken, 30 Quizfragen und einem 30-Minuten-Podcast.
+Interaktive Klausurvorbereitung aus einer bereitgestellten zwölfseitigen Zusammenfassung: zehn Kapitel mit Schaubildern, gesprochenen Erklärvideos, Eselsbrücken, 30 Quizfragen und einem ruhigen Podcast (37:30 Minuten; zusätzlich die ursprüngliche 30-Minuten-Fassung).
 
 ## Benutzen
 
@@ -16,7 +16,7 @@ Danach `http://localhost:3000` aufrufen. Das Lernpaket kann auf jedem statischen
 - Falsche Antworten landen zusätzlich in einer Wiederholungsliste.
 - Offene Fragen haben Musterantworten zur Selbstkontrolle; Freitext wird nicht automatisch bewertet.
 - Fortschritt und Notizen bleiben im lokalen Speicher dieses Browsers.
-- Die MP3 in `dist/assets/unternehmensfuehrung-30-minuten.mp3` lässt sich herunterladen und offline hören.
+- Die ruhigere MP3 in `dist/assets/unternehmensfuehrung-ruhig.mp3` lässt sich herunterladen und offline hören.
 - Zehn Eselsbrücken gibt es auf der Webseite und als PDF.
 
 ## Inhalte und Herkunft
@@ -41,3 +41,5 @@ node --check dist/app.js
 Die Kapitelquelle liegt in `content/course.json`. Audio und Schaubilder/Videos werden mit `scripts/make_audio.py` und `scripts/make_visuals.py` erzeugt. Die Skripte benötigen Python, `piper-tts`, Pillow und ffmpeg sowie das Thorsten-Modell als `.media-work/de.onnx` und `.media-work/de.onnx.json`. Roh-Audio bleibt in `.media-work/` und wird nicht eingecheckt. Nach Textänderungen müssen die betroffenen `raw-XX.wav` und `timing-XX.json` dort entfernt werden, damit die Stimme neu erzeugt wird. Erst Audio, dann Visuals erzeugen. Das Audioskript passt die Gesamtlaufzeit mit ffmpeg auf 30 Minuten an und verweigert unvernünftig große Tempoänderungen.
 
 Fertige Medien und `dist/course.js` sind eingecheckt; zum normalen Benutzen ist kein Build nötig.
+
+Die ruhige Fassung verwendet dasselbe Skript bei 20 % geringerem Tempo und 25 % längeren Pausen. Sie ist der Standard im Webseiten-Player; Kapitelmarken und gespeicherte Hörposition werden passend umgerechnet. Die Tonhöhe bleibt erhalten.
