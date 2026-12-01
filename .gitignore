@@ -1,0 +1,5 @@
+.media-work/
+.venv/
+__pycache__/
+*.tar.gz
+*.zip
