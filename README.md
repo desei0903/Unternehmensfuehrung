@@ -43,3 +43,7 @@ Die Kapitelquelle liegt in `content/course.json`. Audio und Schaubilder/Videos w
 Fertige Medien und `dist/course.js` sind eingecheckt; zum normalen Benutzen ist kein Build nötig.
 
 Die ruhige Fassung verwendet dasselbe Skript bei 20 % geringerem Tempo und 25 % längeren Pausen. Sie ist der Standard im Webseiten-Player; Kapitelmarken und gespeicherte Hörposition werden passend umgerechnet. Die Tonhöhe bleibt erhalten.
+
+## Großes Zusatzquiz
+
+Unter `#quiz` gibt es 60 weitere Fragen (sechs pro Kapitel), sofort frei zugänglich. Wählbar sind 15, 30 oder alle Fragen sowie einzelne Themen. Antwortreihenfolge und Fragen werden gemischt. Erklärungen erscheinen direkt; Auswertung nach Themen, Fehlerwiederholung und Fortsetzen einer Runde werden separat lokal gespeichert. Zusammen mit den Kapitelquizzen umfasst das Paket 90 Fragen. Die Quelle der Zusatzfragen liegt in `content/extra-quiz.py`.
